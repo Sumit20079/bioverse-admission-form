@@ -1,0 +1,29 @@
+// Rules that depend on the class the student picked. Kept separate so they can be tested.
+
+export const NEET_CLASSES = ['Dropper', '11+NEET', '12+NEET'];
+export const SHEET_REQUIRED_CLASSES = ['10', '11', '12', ...NEET_CLASSES];
+
+export const isDropper = (cls) => cls === 'Dropper';
+export const sheetRequired = (cls) => SHEET_REQUIRED_CLASSES.includes(cls);
+export const neetPreticked = (cls) => NEET_CLASSES.includes(cls);
+
+// What the student typed for the result, as plain numbers: { obtained, total } or null while it is incomplete.
+// Percentage is stored as "obtained out of 100"; a Dropper's NEET marks are out of 720.
+export function readResult(form) {
+  if (isDropper(form.cls)) {
+    const obtained = parseFloat(form.obtained);
+    return Number.isFinite(obtained) ? { obtained, total: 720 } : null;
+  }
+  if (form.mode === 'pct') {
+    const pct = parseFloat(form.pct);
+    return Number.isFinite(pct) ? { obtained: pct, total: 100 } : null;
+  }
+  const obtained = parseFloat(form.obtained);
+  const total = parseFloat(form.total);
+  return Number.isFinite(obtained) && Number.isFinite(total) ? { obtained, total } : null;
+}
+
+export function percentOf(result) {
+  if (!result || !(result.total > 0)) return null;
+  return Math.round((result.obtained / result.total) * 10000) / 100;
+}
