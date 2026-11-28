@@ -28,19 +28,13 @@ export default function Done({ id }) {
             {id}
           </div>
         </div>
-        <div className="links">
-          {WHATSAPP && (
+        {WHATSAPP && (
+          <div className="links">
             <a className="btn primary" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
               Join our WhatsApp channel
             </a>
-          )}
-          <a className="btn ghost" href="https://instagram.com/bio_verse.official" target="_blank" rel="noopener noreferrer">
-            Instagram @bio_verse.official
-          </a>
-          <a className="btn ghost" href="https://instagram.com/mrbio_360" target="_blank" rel="noopener noreferrer">
-            Instagram @mrbio_360
-          </a>
-        </div>
+          </div>
+        )}
       </main>
     </div>
   );
