@@ -23,6 +23,7 @@ export default function App() {
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState('');
   const [doneId, setDoneId] = useState('');
+  const [restored, setRestored] = useState(Boolean(draft && (draft.step > 1 || draft.form.name)));
   // someone coming back to a saved draft has plainly already spent time on the form
   const startedAt = useRef(performance.now() - (draft ? 60000 : 0));
   const honeypot = useRef(null);
@@ -155,6 +156,16 @@ export default function App() {
     setStep(step + 1);
   };
 
+  const startOver = () => {
+    clearDraft();
+    setF(EMPTY);
+    setStep(1);
+    setFile(null);
+    setFileNote('');
+    setErrors({});
+    setRestored(false);
+  };
+
   const back = () => {
     setErrors({});
     setSendError('');
@@ -187,6 +198,14 @@ export default function App() {
       </header>
 
       <main className="body">
+        {restored && (
+          <div className="restored" role="status">
+            <span>Welcome back. We saved your answers on this phone. Your marksheet isn&apos;t saved, so you&apos;ll need to add it again.</span>
+            <button type="button" className="link" onClick={startOver}>
+              Start over
+            </button>
+          </div>
+        )}
         <form noValidate onSubmit={(e) => e.preventDefault()}>
           {step === 1 && <Step1 {...props} schools={schools} />}
           {step === 2 && <Step2 {...props} />}

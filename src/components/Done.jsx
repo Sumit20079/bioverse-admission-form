@@ -1,6 +1,31 @@
+import { useState } from 'react';
+
 const WHATSAPP = import.meta.env.VITE_WHATSAPP_CHANNEL_URL;
 
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const t = document.createElement('textarea');
+      t.value = text;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(t);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
 export default function Done({ id }) {
+  const [copied, setCopied] = useState('');
   return (
     <div className="shell">
       <header className="top">
@@ -27,6 +52,16 @@ export default function Done({ id }) {
           <div className="idvalue" data-testid="admission-id">
             {id}
           </div>
+          <button
+            type="button"
+            className="copyid"
+            onClick={async () => {
+              setCopied((await copy(id)) ? 'yes' : 'no');
+              setTimeout(() => setCopied(''), 2500);
+            }}
+          >
+            {copied === 'yes' ? 'Copied ✓' : copied === 'no' ? 'Press and hold the ID to copy' : 'Copy ID'}
+          </button>
         </div>
         {WHATSAPP && (
           <div className="links">
