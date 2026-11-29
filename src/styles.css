@@ -139,3 +139,8 @@ h1:focus, h2:focus { outline: none; }
 .links .btn { width: 100%; }
 
 @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
+.copyid { margin-top: 10px; height: 40px; padding: 0 18px; border-radius: 20px; border: 1px solid var(--soft); background: transparent; color: var(--green); font: inherit; font-weight: 600; cursor: pointer; }
+.idvalue { user-select: all; -webkit-user-select: all; }
+.restored { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #eaf4ee; color: #234; font-size: 14px; line-height: 1.4; }
+.restored .link { padding: 6px 0; border: 0; background: none; color: var(--green); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
