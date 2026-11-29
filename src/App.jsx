@@ -206,7 +206,7 @@ export default function App() {
             </button>
           </div>
         )}
-        <form noValidate onSubmit={(e) => e.preventDefault()}>
+        <form noValidate onSubmit={(e) => e.preventDefault()} key={step} className="stepin">
           {step === 1 && <Step1 {...props} schools={schools} />}
           {step === 2 && <Step2 {...props} />}
           {step === 3 && <Step3 {...props} />}

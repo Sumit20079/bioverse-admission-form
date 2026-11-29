@@ -144,3 +144,21 @@ h1:focus, h2:focus { outline: none; }
 .idvalue { user-select: all; -webkit-user-select: all; }
 .restored { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #eaf4ee; color: #234; font-size: 14px; line-height: 1.4; }
 .restored .link { padding: 6px 0; border: 0; background: none; color: var(--green); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* gentle motion: steps slide in, the confirmation page settles in, the tick draws itself */
+@keyframes stepin { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes popin { 0% { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+@keyframes riseup { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes drawtick { to { stroke-dashoffset: 0; } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(46, 125, 79, 0.35); } 100% { box-shadow: 0 0 0 22px rgba(46, 125, 79, 0); } }
+.stepin { animation: stepin 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.done .tick { animation: popin 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, ring 1.1s ease-out 0.45s 1; }
+.tickpath { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawtick 0.45s ease 0.3s forwards; }
+.done h1 { animation: riseup 0.45s ease 0.35s backwards; }
+.done .lead { animation: riseup 0.45s ease 0.45s backwards; }
+.done .idbox { animation: riseup 0.5s ease 0.55s backwards; }
+.done .links { animation: riseup 0.5s ease 0.7s backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .stepin, .done .tick, .done h1, .done .lead, .done .idbox, .done .links { animation: none; }
+  .tickpath { animation: none; stroke-dashoffset: 0; }
+}
