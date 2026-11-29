@@ -40,7 +40,7 @@ export default function Done({ id }) {
       <main className="body done">
         <div className="tick" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
+            <path className="tickpath" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </div>
         <h1 id="step-title" tabIndex={-1}>
