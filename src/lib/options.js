@@ -2,6 +2,12 @@
 
 export const GENDERS = ['Male', 'Female', 'Other'];
 export const CLASSES = ['5', '6', '7', '8', '9', '10', '11', '12', 'Dropper', '11+NEET', '12+NEET'];
+export const SEMESTERS = [
+  { value: '1', label: '1st semester' },
+  { value: '2', label: '2nd semester' },
+  { value: '3', label: '3rd semester' },
+  { value: '4', label: '4th semester' },
+];
 export const BOARDS = ['ICSE', 'CBSE', 'WBBSE', 'WBCHSE', 'Other'];
 export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 export const LOCATIONS = [

@@ -1,5 +1,5 @@
 import { NOT_DECIDED, OTHER_CAREER } from './options';
-import { isDropper, readResult, sheetRequired } from './rules';
+import { isDropper, needsSemester, readResult, semestersFor, sheetRequired } from './rules';
 
 // "+91 98300 12345", "098300-12345" and "9830012345" are all the same number.
 export function cleanPhone(raw) {
@@ -23,6 +23,7 @@ export function validateStep(step, f) {
     if (!has(f.name) || f.name.trim().length < 2) e.name = 'Please enter the student’s full name.';
     if (!f.gender) e.gender = 'Please choose one.';
     if (!f.cls) e.cls = 'Please choose the class.';
+    if (needsSemester(f.cls) && !semestersFor(f.cls).includes(Number(f.semester))) e.semester = 'Please choose the semester.';
     if (!has(f.school) || f.school.trim().length < 2) e.school = 'Please enter the school name.';
     if (!f.board) e.board = 'Please choose the board.';
     if (!phoneOk(f.phone)) e.phone = 'Enter a 10-digit mobile number.';
@@ -99,6 +100,7 @@ export function buildPayload(f, { marksheetPath, elapsedMs, website }) {
     student_name: f.name.trim(),
     gender: f.gender,
     class: f.cls,
+    semester: needsSemester(f.cls) ? Number(f.semester) : null,
     school: f.school.trim(),
     board: f.board,
     student_phone: cleanPhone(f.phone),

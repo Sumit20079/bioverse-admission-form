@@ -1,5 +1,5 @@
-import { BLOOD_GROUPS, BOARDS, CAREERS, CLASSES, GENDERS, LOCATIONS, OTHER_CAREER, REFERRED } from '../lib/options';
-import { isDropper, percentOf, readResult, sheetRequired } from '../lib/rules';
+import { BLOOD_GROUPS, BOARDS, CAREERS, CLASSES, GENDERS, LOCATIONS, OTHER_CAREER, REFERRED, SEMESTERS } from '../lib/options';
+import { isDropper, needsSemester, semestersFor, percentOf, readResult, sheetRequired } from '../lib/rules';
 import { cleanPhone } from '../lib/validate';
 import { Choice, Field, PhoneField, SelectField, TextArea, TextField, YesNo } from './ui';
 
@@ -19,6 +19,7 @@ export function Step1({ f, set, errors, schools }) {
       <TextField id="name" label="Student name" required value={f.name} onChange={set('name')} error={errors.name} autoComplete="name" placeholder="Full name" />
       <SelectField id="gender" label="Gender" required value={f.gender} onChange={set('gender')} options={GENDERS} error={errors.gender} />
       <SelectField id="cls" label="Class" required value={f.cls} onChange={set('cls')} options={CLASSES} error={errors.cls} />
+      {needsSemester(f.cls) && <SelectField id="semester" label="Semester" required value={f.semester} onChange={set('semester')} options={SEMESTERS.filter((s) => semestersFor(f.cls).includes(Number(s.value)))} error={errors.semester} />}
       <TextField
         id="school"
         label="School"
