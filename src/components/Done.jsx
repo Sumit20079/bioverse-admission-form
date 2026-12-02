@@ -63,16 +63,35 @@ export default function Done({ id, cls }) {
             {copied === 'yes' ? 'Copied ✓' : copied === 'no' ? 'Press and hold the ID to copy' : 'Copy ID'}
           </button>
         </div>
-        <div className="links" data-testid="links">
-          {linksFor(cls).map((l, i) => (
-            <a key={l.key} className={'btn ' + (i === 0 ? 'primary' : 'ghost')} href={l.href} target="_blank" rel="noopener noreferrer">
+        {(() => {
+          const all = linksFor(cls);
+          const wa = all.find((l) => l.key === 'whatsapp');
+          const rest = all.filter((l) => l.key !== 'whatsapp');
+          const Btn = ({ l, primary }) => (
+            <a className={'btn ' + (primary ? 'primary' : 'ghost')} href={l.href} target="_blank" rel="noopener noreferrer">
               <svg className="lico" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d={l.icon} />
               </svg>
               <span>{l.label}</span>
             </a>
-          ))}
-        </div>
+          );
+          return (
+            <div className="links" data-testid="links">
+              {wa && (
+                <section className="nextstep" aria-labelledby="ns-title">
+                  <div className="ns-tag">Important · do this now</div>
+                  <h2 id="ns-title">Join our WhatsApp channel</h2>
+                  <p>Everything starts here. Once you join, you will find the link to your own batch group in the channel. Please join today so you do not miss your class updates.</p>
+                  <Btn l={wa} primary />
+                </section>
+              )}
+              {rest.length > 0 && <div className="also">Also stay connected</div>}
+              {rest.map((l) => (
+                <Btn key={l.key} l={l} />
+              ))}
+            </div>
+          );
+        })()}
       </main>
     </div>
   );
