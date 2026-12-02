@@ -3,6 +3,14 @@
 export const NEET_CLASSES = ['Dropper', '11+NEET', '12+NEET'];
 export const SHEET_REQUIRED_CLASSES = ['10', '11', '12', ...NEET_CLASSES];
 
+// Class 11 and 12 (including their NEET batches) also say which semester they are in.
+// 11 (and 11+NEET) is semester 1 or 2; 12 (and 12+NEET) is semester 3 or 4. Droppers and younger classes are not asked.
+export const semestersFor = (cls) => (cls === '11' || cls === '11+NEET' ? [1, 2] : cls === '12' || cls === '12+NEET' ? [3, 4] : []);
+export const needsSemester = (cls) => semestersFor(cls).length > 0;
+// Instagram is shown only to the senior batches, so parents of younger students never see it.
+export const SENIOR_CLASSES = ['11', '12', 'Dropper', '11+NEET', '12+NEET'];
+export const showsInstagram = (cls) => SENIOR_CLASSES.includes(cls);
+
 export const isDropper = (cls) => cls === 'Dropper';
 export const sheetRequired = (cls) => SHEET_REQUIRED_CLASSES.includes(cls);
 export const neetPreticked = (cls) => NEET_CLASSES.includes(cls);

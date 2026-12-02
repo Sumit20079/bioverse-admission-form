@@ -3,7 +3,7 @@ import { submitApplication, loadSchools } from './lib/api';
 import { prepareFile } from './lib/compress';
 import { clearDraft, EMPTY, loadDraft, saveDraft } from './lib/draft';
 import { NOT_DECIDED, STEP_NAMES } from './lib/options';
-import { neetPreticked } from './lib/rules';
+import { neetPreticked, semestersFor } from './lib/rules';
 import { buildPayload, fileProblem, validateStep } from './lib/validate';
 import { Step1, Step2, Step3, Step4, Step5 } from './components/steps';
 import Done from './components/Done';
@@ -23,6 +23,7 @@ export default function App() {
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState('');
   const [doneId, setDoneId] = useState('');
+  const [doneCls, setDoneCls] = useState('');
   const [restored, setRestored] = useState(Boolean(draft && (draft.step > 1 || draft.form.name)));
   // someone coming back to a saved draft has plainly already spent time on the form
   const startedAt = useRef(performance.now() - (draft ? 60000 : 0));
@@ -60,6 +61,7 @@ export default function App() {
   const set = (key) => (value) => {
     setF((prev) => {
       const next = { ...prev, [key]: value };
+      if (key === 'cls' && !semestersFor(value).includes(Number(prev.semester))) next.semester = '';
       if (key === 'cls' && neetPreticked(value) && !prev.careers.includes('NEET')) {
         next.careers = ['NEET', ...prev.careers.filter((c) => c !== NOT_DECIDED)];
       }
@@ -133,6 +135,7 @@ export default function App() {
         file,
       );
       clearDraft();
+      setDoneCls(f.cls);
       setDoneId(id);
     } catch (e) {
       setSendError(e.message || 'Something went wrong. Please try again.');
@@ -172,7 +175,7 @@ export default function App() {
     setStep(Math.max(1, step - 1));
   };
 
-  if (doneId) return <Done id={doneId} />;
+  if (doneId) return <Done id={doneId} cls={doneCls} />;
 
   const props = { f, set, errors };
   return (

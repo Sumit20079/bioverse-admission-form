@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_CHANNEL_URL;
+import { linksFor } from '../lib/links';
 
 async function copy(text) {
   try {
@@ -24,7 +24,7 @@ async function copy(text) {
   }
 }
 
-export default function Done({ id }) {
+export default function Done({ id, cls }) {
   const [copied, setCopied] = useState('');
   return (
     <div className="shell">
@@ -63,13 +63,13 @@ export default function Done({ id }) {
             {copied === 'yes' ? 'Copied ✓' : copied === 'no' ? 'Press and hold the ID to copy' : 'Copy ID'}
           </button>
         </div>
-        {WHATSAPP && (
-          <div className="links">
-            <a className="btn primary" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-              Join our WhatsApp channel
+        <div className="links" data-testid="links">
+          {linksFor(cls).map((l, i) => (
+            <a key={l.key} className={'btn ' + (i === 0 ? 'primary' : 'ghost')} href={l.href} target="_blank" rel="noopener noreferrer">
+              {l.label}
             </a>
-          </div>
-        )}
+          ))}
+        </div>
       </main>
     </div>
   );

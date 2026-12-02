@@ -3,7 +3,7 @@
 const KEY = 'bv-admission-draft-v1';
 
 export const EMPTY = {
-  name: '', gender: '', cls: '', school: '', board: '', phone: '', email: '', address: '', blood: '', hobby: '',
+  name: '', gender: '', cls: '', semester: '', school: '', board: '', phone: '', email: '', address: '', blood: '', hobby: '',
   fatherName: '', fatherPhone: '', fatherJob: '', motherName: '', motherPhone: '', motherJob: '', main: '',
   mode: 'marks', obtained: '', total: '', pct: '',
   careers: [], careerOther: '', location: '', expectation: '', referred: '', counselling: '', scholarship: '', consent: false,
