@@ -1,4 +1,5 @@
 // Public links shown after applying. WhatsApp, the Telegram bot and YouTube are for everyone; Instagram only for senior batches (see rules.js).
+import { siInstagram, siTelegram, siWhatsapp, siYoutube } from 'simple-icons';
 import { showsInstagram } from './rules';
 
 export const LINKS = {
@@ -12,13 +13,13 @@ export const LINKS = {
 // The buttons for a student in this class, in order. An empty link is skipped.
 export function linksFor(cls, links = LINKS) {
   const list = [
-    { key: 'whatsapp', label: 'Join our WhatsApp channel', href: links.whatsapp },
-    { key: 'telegram', label: 'Get fee updates on Telegram', href: links.telegram },
-    { key: 'youtube', label: 'Watch us on YouTube', href: links.youtube },
+    { key: 'whatsapp', label: 'Join our WhatsApp channel', href: links.whatsapp, icon: siWhatsapp.path },
+    { key: 'telegram', label: 'Get fee updates on Telegram', href: links.telegram, icon: siTelegram.path },
+    { key: 'youtube', label: 'Watch us on YouTube', href: links.youtube, icon: siYoutube.path },
   ];
   if (showsInstagram(cls)) {
-    list.push({ key: 'instagram', label: 'Follow Bio-Verse on Instagram', href: links.instagram });
-    list.push({ key: 'instagramTeacher', label: 'Follow Mr. Bio on Instagram', href: links.instagramTeacher });
+    list.push({ key: 'instagram', label: 'Follow Bio-Verse on Instagram', href: links.instagram, icon: siInstagram.path });
+    list.push({ key: 'instagramTeacher', label: 'Follow Mr. Bio on Instagram', href: links.instagramTeacher, icon: siInstagram.path });
   }
   return list.filter((l) => l.href);
 }

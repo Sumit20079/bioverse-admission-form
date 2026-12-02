@@ -66,7 +66,10 @@ export default function Done({ id, cls }) {
         <div className="links" data-testid="links">
           {linksFor(cls).map((l, i) => (
             <a key={l.key} className={'btn ' + (i === 0 ? 'primary' : 'ghost')} href={l.href} target="_blank" rel="noopener noreferrer">
-              {l.label}
+              <svg className="lico" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={l.icon} />
+              </svg>
+              <span>{l.label}</span>
             </a>
           ))}
         </div>

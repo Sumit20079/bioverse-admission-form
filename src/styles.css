@@ -136,7 +136,8 @@ h1:focus, h2:focus { outline: none; }
 .idlabel { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .idvalue { margin-top: 4px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.04em; color: var(--green); }
 .links { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-.links .btn { width: 100%; flex: none; }
+.links .btn { width: 100%; flex: none; gap: 10px; }
+.links .lico { flex: none; }
 
 @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
 
