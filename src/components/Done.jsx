@@ -30,14 +30,12 @@ export default function Done({ id, cls }) {
     <div className="shell">
       <header className="top">
         <div className="brand">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" />
-            <path d="M5 19c3-4 6-7 10-9" />
-          </svg>
+          <img className="logo" src="/bv-logo.png" alt="" width="40" height="30" />
           <span className="wordmark">BIO-VERSE</span>
         </div>
       </header>
       <main className="body done">
+        <img className="logo-big" src="/bv-logo.png" alt="Bio-Verse" width="140" height="103" />
         <div className="tick" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path className="tickpath" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" />
