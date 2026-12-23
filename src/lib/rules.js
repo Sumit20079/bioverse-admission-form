@@ -1,7 +1,8 @@
 // Rules that depend on the class the student picked. Kept separate so they can be tested.
 
 export const NEET_CLASSES = ['Dropper', '11+NEET', '12+NEET'];
-export const SHEET_REQUIRED_CLASSES = ['10', '11', '12', ...NEET_CLASSES];
+// The marksheet / scorecard is optional for every class now; the list stays so it can be switched back on per class.
+export const SHEET_REQUIRED_CLASSES = [];
 
 // Class 11 and 12 (including their NEET batches) also say which semester they are in.
 // 11 (and 11+NEET) is semester 1 or 2; 12 (and 12+NEET) is semester 3 or 4. Droppers and younger classes are not asked.

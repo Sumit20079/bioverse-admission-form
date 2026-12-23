@@ -36,8 +36,8 @@ describe('result', () => {
     expect(readResult({ ...base, cls: 'Dropper', obtained: '540' })).toEqual({ obtained: 540, total: 720 });
     expect(percentOf({ obtained: 540, total: 720 })).toBe(75);
   });
-  it('marksheet is required from class 10 up, optional below', () => {
-    ['10', '11', '12', 'Dropper', '11+NEET', '12+NEET'].forEach((c) => expect(sheetRequired(c)).toBe(true));
+  it('marksheet is optional for every class', () => {
+    ['10', '11', '12', 'Dropper', '11+NEET', '12+NEET'].forEach((c) => expect(sheetRequired(c)).toBe(false));
     ['5', '6', '7', '8', '9'].forEach((c) => expect(sheetRequired(c)).toBe(false));
   });
 });
@@ -66,8 +66,22 @@ describe('step checks', () => {
     expect(validateStep(4, { ...base, mode: 'pct', pct: '101' }).result).toBeTruthy();
     expect(validateStep(4, { ...base, cls: 'Dropper', obtained: '721', file: {} }).result).toBeTruthy();
   });
-  it('step 4: marksheet needed for class 10, not for class 8', () => {
-    expect(validateStep(4, { ...base, cls: '10' }).file).toBeTruthy();
+  it('step 4: marks are optional for every class, but half-filled marks are still checked', () => {
+    const blank = { ...base, obtained: '', total: '', pct: '' };
+    for (const cls of ['5', '10', '12', '11+NEET', 'Dropper']) expect(validateStep(4, { ...blank, cls, file: {} }).result).toBeUndefined();
+    expect(validateStep(4, { ...blank, mode: 'pct' }).result).toBeUndefined();
+    expect(validateStep(4, { ...blank, obtained: '400' }).result).toBeTruthy();
+    expect(validateStep(4, { ...blank, mode: 'pct', pct: '101' }).result).toBeTruthy();
+    expect(validateStep(4, { ...blank, cls: 'Dropper', obtained: '721', file: {} }).result).toBeTruthy();
+  });
+  it('blank marks go to the database as null', () => {
+    const p = buildPayload({ ...base, obtained: '', total: '', pct: '' }, { marksheetPath: '', elapsedMs: 9000, website: '' });
+    expect(p.result_obtained).toBeNull();
+    expect(p.result_total).toBeNull();
+    expect(buildPayload(base, { marksheetPath: '', elapsedMs: 9000, website: '' }).result_obtained).toBe(410);
+  });
+  it('step 4: no class needs a marksheet', () => {
+    for (const cls of ['8', '10', '12', '11+NEET', 'Dropper']) expect(validateStep(4, { ...base, cls }).file).toBeUndefined();
     expect(validateStep(4, { ...base, cls: '10', file: {} }).file).toBeUndefined();
     expect(validateStep(4, base).file).toBeUndefined();
   });

@@ -54,19 +54,24 @@ export function validateStep(step, f) {
   }
 
   if (step === 4) {
+    // Marks are optional for every class: leave them blank, or fill them in properly.
     const r = readResult(f);
-    if (isDropper(f.cls)) {
-      if (!r) e.result = 'Enter the NEET marks you got.';
-      else if (r.obtained < 0 || r.obtained > 720) e.result = 'NEET marks must be between 0 and 720.';
-    } else if (f.mode === 'pct') {
-      if (!r) e.result = 'Enter your percentage.';
-      else if (r.obtained < 0 || r.obtained > 100) e.result = 'Percentage must be between 0 and 100.';
-    } else if (!r) {
-      e.result = 'Enter the marks you got and the total marks.';
-    } else if (r.total <= 0) {
-      e.result = 'Total marks must be more than 0.';
-    } else if (r.obtained < 0 || r.obtained > r.total) {
-      e.result = 'Marks obtained cannot be more than the total.';
+    const active = isDropper(f.cls) ? [f.obtained] : f.mode === 'pct' ? [f.pct] : [f.obtained, f.total];
+    const typed = active.some((v) => String(v ?? '').trim() !== '');
+    if (typed) {
+      if (isDropper(f.cls)) {
+        if (!r) e.result = 'Enter the NEET marks you got, or leave this blank.';
+        else if (r.obtained < 0 || r.obtained > 720) e.result = 'NEET marks must be between 0 and 720.';
+      } else if (f.mode === 'pct') {
+        if (!r) e.result = 'Enter your percentage, or leave this blank.';
+        else if (r.obtained < 0 || r.obtained > 100) e.result = 'Percentage must be between 0 and 100.';
+      } else if (!r) {
+        e.result = 'Enter the marks you got and the total marks, or leave both blank.';
+      } else if (r.total <= 0) {
+        e.result = 'Total marks must be more than 0.';
+      } else if (r.obtained < 0 || r.obtained > r.total) {
+        e.result = 'Marks obtained cannot be more than the total.';
+      }
     }
     if (sheetRequired(f.cls) && !f.file) {
       e.file = isDropper(f.cls) ? 'Please add your NEET scorecard.' : 'Please add your last marksheet.';
@@ -115,8 +120,8 @@ export function buildPayload(f, { marksheetPath, elapsedMs, website }) {
     mother_phone: has(f.motherPhone) ? cleanPhone(f.motherPhone) : '',
     mother_profession: f.motherJob.trim(),
     main_contact: f.main,
-    result_obtained: r.obtained,
-    result_total: r.total,
+    result_obtained: r ? r.obtained : null,
+    result_total: r ? r.total : null,
     marksheet_path: marksheetPath || '',
     careers,
     career_other: careers.includes(OTHER_CAREER) ? f.careerOther.trim() : '',
