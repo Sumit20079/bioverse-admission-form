@@ -105,7 +105,7 @@ export function Step4({ f, set, errors, file, fileBusy, fileNote, onFile, onClea
       <fieldset className={'group' + (errors.result ? ' has-error' : '')}>
         <legend className="label">
           {dropper ? 'NEET marks obtained, last attempt' : 'Last exam result'}
-          <span className="req"> *</span>
+          <span className="tag opt">Optional</span>
         </legend>
         {!dropper && (
           <div className="seg">
